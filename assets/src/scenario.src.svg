@@ -41,8 +41,8 @@
     </g>
     <text x="164" y="146" class="monob" style="fill:#7C3AED">GPU</text>
     <text x="164" y="182" class="mono">dev · on</text>
-    <text x="20" y="262" class="cap">Friday, 18:00. Karim tests on a GPU VM</text>
-    <text x="20" y="282" class="cap">in dev and <tspan class="capb" style="fill:#E8590C">forgets to stop it</tspan>.</text>
+    <text x="20" y="262" class="cap">Friday, 18:00. Karim tests on a GPU</text>
+    <text x="20" y="282" class="cap">VM in dev and <tspan class="capb" style="fill:#E8590C">forgets to stop it</tspan>.</text>
   </g>
 
   <!-- ===================== Panel 2: CostCast flags it ===================== -->
@@ -71,23 +71,24 @@
     <rect class="panel" x="0" y="0" width="280" height="300" rx="6"/>
     <g filter="url(#sketch)">
       <!-- laptop -->
-      <path class="ink" d="M108 62 L266 56 L270 172 L112 178 Z"/>
-      <path class="ink" d="M98 184 L282 176 L292 198 L94 206 Z"/>
+      <path class="ink" d="M104 62 L262 57 L264 172 L108 177 Z"/>
+      <path class="ink" d="M98 183 L266 177 L272 196 L92 203 Z"/>
       <!-- Karim, relieved -->
       <circle class="ink" cx="54" cy="104" r="16"/>
       <path class="ink" d="M46 102 Q54 112 62 102"/>
       <path class="ink" d="M54 120 V186"/>
-      <path class="ink" d="M54 186 L40 240 M54 186 L68 240"/>
+      <path class="ink" d="M54 186 L42 226 M54 186 L66 226"/>
       <path class="ink" d="M54 134 L28 108 L22 84"/>
       <path class="ink" d="M54 138 L90 160 L106 186"/>
       <path d="M20 66 L20 56 M15 61 L25 61" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
       <path d="M38 76 L38 70 M35 73 L41 73" stroke="#0078D4" stroke-width="2.5" stroke-linecap="round"/>
     </g>
-    <text x="122" y="86" class="monob" style="fill:#0D9488">vm-gpu-demo</text>
-    <text x="122" y="106" class="mono">stopped and deleted</text>
-    <text x="122" y="134" class="monob" style="fill:#0078D4">» savings plan:</text>
-    <text x="122" y="154" class="mono">80 findings, $1,768/mo</text>
-    <text x="20" y="262" class="cap">Karim stops the VM. The cost is caught</text>
-    <text x="20" y="282" class="cap"><tspan class="capb">on day one, not on the invoice.</tspan></text>
+    <text x="117" y="86" class="monob" style="fill:#0D9488">vm-gpu-demo</text>
+    <text x="117" y="106" class="mono">stopped and deleted</text>
+    <text x="117" y="134" class="monob" style="fill:#0078D4">» savings plan:</text>
+    <text x="117" y="154" class="mono">80 findings, $1,768/mo</text>
+    <text x="20" y="254" class="cap">Karim stops the VM.</text>
+    <text x="20" y="272" class="cap">The cost is caught</text>
+    <text x="20" y="290" class="cap"><tspan class="capb">on day one, not on the invoice.</tspan></text>
   </g>
 </svg>

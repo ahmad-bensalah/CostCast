@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="CostCast logo: a cost line that continues as a dashed forecast inside a band, with a dollar coin above it" width="168">
+  <img src="assets/logo.svg" alt="CostCast logo: on an Azure-blue tile, three coin stacks grow under a rising cost line that ends in a dashed forecast arrow" width="168">
 </p>
 
 <h1 align="center">CostCast</h1>
@@ -320,6 +320,23 @@ skips itself until the Azure secrets exist. The Infracost workflow comments
 the cost of a change to `infra/` on pull requests once `INFRACOST_API_KEY` is
 set.
 
+It ran once on 24 December 2026 with a Reader-only identity: `Plan: 3 to add,
+0 to change, 0 to destroy`, and the tag check reported 2 taggable resources,
+0 with missing tags. The full output is in
+[`reports/tofu-plan.txt`](reports/tofu-plan.txt). The identity and the
+secrets were deleted afterwards, so the job skips again.
+
+<p align="center">
+  <img src="assets/ci-run.png" alt="GitHub Actions run with all three CI jobs green, including tofu plan on Azure" width="800">
+</p>
+
+To run it on your own subscription, give an app registration the Reader role
+and a federated credential for this workflow. GitHub may present the subject
+with numeric IDs (`repo:<owner>@<owner-id>/<repo>@<repo-id>:ref:refs/heads/main`);
+the Azure error message shows the exact subject to use. Then set
+`AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` as repository
+secrets.
+
 ## API
 
 `costcast serve` (or the `api` service in Compose) starts FastAPI. The
@@ -474,8 +491,9 @@ Infracost, Docker Compose and GitHub Actions.
 - The Azure adapter ran once, read-only, on an Azure for Students
   subscription. The Query API answered with 0 cost rows for the last 30 days,
   so the pipeline has not been run on real Azure costs.
-- The `tofu plan` and Infracost jobs need secrets the repository does not
-  have yet; until then they skip. Nothing was ever applied to Azure.
+- The `tofu plan` job ran once and now skips because its secrets were
+  removed. Infracost has never commented, since no pull request was opened.
+  Nothing was ever applied to Azure.
 - Slow drifts such as storage growth are mostly missed (1 of 3 at best).
 - The statistical models' intervals are too wide to alert on alone; detection
   uses AutoETS at 95% plus a $10 floor.

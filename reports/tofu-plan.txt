@@ -1,0 +1,187 @@
+tofu plan -input=false -lock=false -out=plan.out
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+OpenTofu will perform the following actions:
+  # module.site.azurerm_resource_group.this will be created
+  + resource "azurerm_resource_group" "this" {
+      + id       = (known after apply)
+      + location = "francecentral"
+      + name     = "rg-site-01-dev"
+      + tags     = {
+          + "cost_center" = "cc-1001"
+          + "env"         = "dev"
+          + "managed_by"  = "opentofu"
+          + "owner"       = "platform-team"
+          + "site"        = "site-01"
+          + "team"        = "platform"
+        }
+    }
+  # module.site.azurerm_storage_account.data will be created
+  + resource "azurerm_storage_account" "data" {
+      + access_tier                        = (known after apply)
+      + account_kind                       = "StorageV2"
+      + account_replication_type           = "LRS"
+      + account_tier                       = "Standard"
+      + allow_nested_items_to_be_public    = false
+      + cross_tenant_replication_enabled   = false
+      + default_to_oauth_authentication    = false
+      + dns_endpoint_type                  = "Standard"
+      + https_traffic_only_enabled         = true
+      + id                                 = (known after apply)
+      + infrastructure_encryption_enabled  = false
+      + is_hns_enabled                     = false
+      + large_file_share_enabled           = (known after apply)
+      + local_user_enabled                 = true
+      + location                           = "francecentral"
+      + min_tls_version                    = "TLS1_2"
+      + name                               = "stsite01devcc"
+      + nfsv3_enabled                      = false
+      + primary_access_key                 = (sensitive value)
+      + primary_blob_connection_string     = (sensitive value)
+      + primary_blob_endpoint              = (known after apply)
+      + primary_blob_host                  = (known after apply)
+      + primary_blob_internet_endpoint     = (known after apply)
+      + primary_blob_internet_host         = (known after apply)
+      + primary_blob_microsoft_endpoint    = (known after apply)
+      + primary_blob_microsoft_host        = (known after apply)
+      + primary_connection_string          = (sensitive value)
+      + primary_dfs_endpoint               = (known after apply)
+      + primary_dfs_host                   = (known after apply)
+      + primary_dfs_internet_endpoint      = (known after apply)
+      + primary_dfs_internet_host          = (known after apply)
+      + primary_dfs_microsoft_endpoint     = (known after apply)
+      + primary_dfs_microsoft_host         = (known after apply)
+      + primary_file_endpoint              = (known after apply)
+      + primary_file_host                  = (known after apply)
+      + primary_file_internet_endpoint     = (known after apply)
+      + primary_file_internet_host         = (known after apply)
+      + primary_file_microsoft_endpoint    = (known after apply)
+      + primary_file_microsoft_host        = (known after apply)
+      + primary_location                   = (known after apply)
+      + primary_queue_endpoint             = (known after apply)
+      + primary_queue_host                 = (known after apply)
+      + primary_queue_microsoft_endpoint   = (known after apply)
+      + primary_queue_microsoft_host       = (known after apply)
+      + primary_table_endpoint             = (known after apply)
+      + primary_table_host                 = (known after apply)
+      + primary_table_microsoft_endpoint   = (known after apply)
+      + primary_table_microsoft_host       = (known after apply)
+      + primary_web_endpoint               = (known after apply)
+      + primary_web_host                   = (known after apply)
+      + primary_web_internet_endpoint      = (known after apply)
+      + primary_web_internet_host          = (known after apply)
+      + primary_web_microsoft_endpoint     = (known after apply)
+      + primary_web_microsoft_host         = (known after apply)
+      + public_network_access_enabled      = true
+      + queue_encryption_key_type          = "Service"
+      + resource_group_name                = "rg-site-01-dev"
+      + secondary_access_key               = (sensitive value)
+      + secondary_blob_connection_string   = (sensitive value)
+      + secondary_blob_endpoint            = (known after apply)
+      + secondary_blob_host                = (known after apply)
+      + secondary_blob_internet_endpoint   = (known after apply)
+      + secondary_blob_internet_host       = (known after apply)
+      + secondary_blob_microsoft_endpoint  = (known after apply)
+      + secondary_blob_microsoft_host      = (known after apply)
+      + secondary_connection_string        = (sensitive value)
+      + secondary_dfs_endpoint             = (known after apply)
+      + secondary_dfs_host                 = (known after apply)
+      + secondary_dfs_internet_endpoint    = (known after apply)
+      + secondary_dfs_internet_host        = (known after apply)
+      + secondary_dfs_microsoft_endpoint   = (known after apply)
+      + secondary_dfs_microsoft_host       = (known after apply)
+      + secondary_file_endpoint            = (known after apply)
+      + secondary_file_host                = (known after apply)
+      + secondary_file_internet_endpoint   = (known after apply)
+      + secondary_file_internet_host       = (known after apply)
+      + secondary_file_microsoft_endpoint  = (known after apply)
+      + secondary_file_microsoft_host      = (known after apply)
+      + secondary_location                 = (known after apply)
+      + secondary_queue_endpoint           = (known after apply)
+      + secondary_queue_host               = (known after apply)
+      + secondary_queue_microsoft_endpoint = (known after apply)
+      + secondary_queue_microsoft_host     = (known after apply)
+      + secondary_table_endpoint           = (known after apply)
+      + secondary_table_host               = (known after apply)
+      + secondary_table_microsoft_endpoint = (known after apply)
+      + secondary_table_microsoft_host     = (known after apply)
+      + secondary_web_endpoint             = (known after apply)
+      + secondary_web_host                 = (known after apply)
+      + secondary_web_internet_endpoint    = (known after apply)
+      + secondary_web_internet_host        = (known after apply)
+      + secondary_web_microsoft_endpoint   = (known after apply)
+      + secondary_web_microsoft_host       = (known after apply)
+      + sftp_enabled                       = false
+      + shared_access_key_enabled          = true
+      + table_encryption_key_type          = "Service"
+      + tags                               = {
+          + "cost_center" = "cc-1001"
+          + "env"         = "dev"
+          + "managed_by"  = "opentofu"
+          + "owner"       = "platform-team"
+          + "site"        = "site-01"
+          + "team"        = "platform"
+        }
+      + blob_properties (known after apply)
+      + network_rules (known after apply)
+      + queue_properties (known after apply)
+      + routing (known after apply)
+      + share_properties (known after apply)
+      + static_website (known after apply)
+    }
+  # module.site.azurerm_storage_management_policy.data will be created
+  + resource "azurerm_storage_management_policy" "data" {
+      + id                 = (known after apply)
+      + storage_account_id = (known after apply)
+      + rule {
+          + enabled = true
+          + name    = "cool-then-delete"
+          + actions {
+              + base_blob {
+                  + delete_after_days_since_creation_greater_than                  = -1
+                  + delete_after_days_since_last_access_time_greater_than          = -1
+                  + delete_after_days_since_modification_greater_than              = 365
+                  + tier_to_archive_after_days_since_creation_greater_than         = -1
+                  + tier_to_archive_after_days_since_last_access_time_greater_than = -1
+                  + tier_to_archive_after_days_since_last_tier_change_greater_than = -1
+                  + tier_to_archive_after_days_since_modification_greater_than     = -1
+                  + tier_to_cold_after_days_since_creation_greater_than            = -1
+                  + tier_to_cold_after_days_since_last_access_time_greater_than    = -1
+                  + tier_to_cold_after_days_since_modification_greater_than        = -1
+                  + tier_to_cool_after_days_since_creation_greater_than            = -1
+                  + tier_to_cool_after_days_since_last_access_time_greater_than    = -1
+                  + tier_to_cool_after_days_since_modification_greater_than        = 30
+                }
+              + snapshot {
+                  + change_tier_to_archive_after_days_since_creation               = -1
+                  + change_tier_to_cool_after_days_since_creation                  = -1
+                  + delete_after_days_since_creation_greater_than                  = 90
+                  + tier_to_archive_after_days_since_last_tier_change_greater_than = -1
+                  + tier_to_cold_after_days_since_creation_greater_than            = -1
+                }
+            }
+          + filters {
+              + blob_types = [
+                  + "blockBlob",
+                ]
+            }
+        }
+    }
+Plan: 3 to add, 0 to change, 0 to destroy.
+Changes to Outputs:
+  + required_tags  = {
+      + cost_center = "cc-1001"
+      + env         = "dev"
+      + managed_by  = "opentofu"
+      + owner       = "platform-team"
+      + site        = "site-01"
+      + team        = "platform"
+    }
+  + resource_group = "rg-site-01-dev"
+─────────────────────────────────────────────────────────────────────────────
+Saved the plan to: plan.out
+To perform exactly these actions, run the following command to apply:
+    tofu apply "plan.out"
+tofu show -json plan.out | python3 ../scripts/check_tags.py
+2 taggable resources, 0 with missing tags
