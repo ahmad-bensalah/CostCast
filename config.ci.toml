@@ -1,0 +1,42 @@
+# Small, fast version of config.toml for CI smoke runs. Not used for README numbers.
+
+[paths]
+data = "data-ci"
+reports = "reports-ci"
+
+[source]
+kind = "synthetic"
+azure_scope = ""
+azure_days = 30
+
+[generator]
+seed = 7
+start = "2025-06-01"
+days = 300
+sites = 3
+environments = ["prod", "dev"]
+currency = "USD"
+
+[backtest]
+horizon = 14
+origins = 2
+step = 14
+min_train = 180
+models = ["seasonal_naive", "ets", "lightgbm"]
+levels = [80, 95]
+
+[forecast]
+horizon = 30
+
+[anomaly]
+level = 95
+min_excess = 10.0
+zscore = 3.5
+match_window = 7
+
+[estimate]
+features = ["sensors", "users", "data_gb"]
+level = 80
+
+[alerts]
+slack_webhook_env = "SLACK_WEBHOOK_URL"

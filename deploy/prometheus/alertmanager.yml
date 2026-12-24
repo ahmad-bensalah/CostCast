@@ -1,0 +1,12 @@
+# Alerts go to the CostCast API webhook (visible at GET /alertmanager). To also send them to Slack,
+# add a slack_configs receiver with your webhook URL here; it is not committed.
+route:
+  receiver: costcast-api
+  group_by: [series]
+  group_wait: 5s
+  repeat_interval: 1h
+receivers:
+  - name: costcast-api
+    webhook_configs:
+      - url: http://api:8000/alertmanager
+        send_resolved: true

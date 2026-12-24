@@ -1,0 +1,23 @@
+name: costcast
+version: "1.0.0"
+config-version: 2
+profile: costcast
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  bronze: "{{ env_var('COSTCAST_BRONZE', '../data/bronze') }}"
+  # tag coverage below this share of cost fails the warn-level test
+  min_tag_coverage: 0.95
+
+models:
+  costcast:
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold

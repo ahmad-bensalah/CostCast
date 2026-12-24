@@ -1,0 +1,134 @@
+# Demo workloads: two sites x three teams. Pod labels site/env/team match the Azure tags, so the
+# OpenCost allocation joins the same dimensions as the cost series.
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: site-01
+  labels: {site: site-01}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingress
+  namespace: site-01
+  labels: {site: site-01, env: prod, team: platform}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: ingress}}
+  template:
+    metadata:
+      labels: {app: ingress, site: site-01, env: prod, team: platform}
+    spec:
+      containers:
+        - name: ingress
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 128Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: site-01
+  labels: {site: site-01, env: prod, team: app}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata:
+      labels: {app: web, site: site-01, env: prod, team: app}
+    spec:
+      containers:
+        - name: web
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {memory: 256Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl
+  namespace: site-01
+  labels: {site: site-01, env: prod, team: data}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: etl}}
+  template:
+    metadata:
+      labels: {app: etl, site: site-01, env: prod, team: data}
+    spec:
+      containers:
+        - name: etl
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {memory: 1Gi}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: site-02
+  labels: {site: site-02}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingress
+  namespace: site-02
+  labels: {site: site-02, env: prod, team: platform}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: ingress}}
+  template:
+    metadata:
+      labels: {app: ingress, site: site-02, env: prod, team: platform}
+    spec:
+      containers:
+        - name: ingress
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 128Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: site-02
+  labels: {site: site-02, env: prod, team: app}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata:
+      labels: {app: web, site: site-02, env: prod, team: app}
+    spec:
+      containers:
+        - name: web
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {memory: 256Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etl
+  namespace: site-02
+  labels: {site: site-02, env: prod, team: data}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: etl}}
+  template:
+    metadata:
+      labels: {app: etl, site: site-02, env: prod, team: data}
+    spec:
+      containers:
+        - name: etl
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {memory: 1Gi}

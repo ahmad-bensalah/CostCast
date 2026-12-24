@@ -1,0 +1,1 @@
+select * from {{ bronze('resources') }}

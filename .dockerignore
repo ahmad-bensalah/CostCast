@@ -1,0 +1,11 @@
+.venv
+data
+data-ci
+reports-ci
+dbt/target
+dbt/logs
+**/__pycache__
+.git
+assets
+infra/.terraform
+k8s

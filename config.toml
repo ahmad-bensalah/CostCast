@@ -1,0 +1,45 @@
+# CostCast run settings. Every number in the README comes from a run with this file.
+# Override the path with COSTCAST_CONFIG; `config.ci.toml` is the small CI version.
+
+[paths]
+data = "data"          # raw/, bronze parquet, warehouse.duckdb
+reports = "reports"    # metrics.json, action plans, figures
+
+[source]
+# "synthetic": the seeded generator calibrated on Microsoft's Azure FOCUS 1.0 example export.
+# "azure":     Azure Cost Management Query API (needs `az login` and the `azure` extra).
+kind = "synthetic"
+azure_scope = ""       # e.g. "/subscriptions/<id>"; read from AZURE_COST_SCOPE when empty
+azure_days = 30
+
+[generator]
+seed = 42
+start = "2025-06-01"
+days = 548             # ~18 months
+sites = 10
+environments = ["prod", "staging", "dev"]  # teams are fixed: platform, data, app
+currency = "USD"
+
+[backtest]
+horizon = 28           # days forecast at each origin
+origins = 6            # rolling origins, the last one ends at the end of the history
+step = 28              # days between origins
+min_train = 180        # days of history before the first origin
+models = ["seasonal_naive", "ets", "sarimax", "autoarima", "lightgbm"]
+levels = [80, 95]
+
+[forecast]
+horizon = 90
+
+[anomaly]
+level = 95             # a day is anomalous when actual > upper bound of this interval
+min_excess = 10.0      # and the excess is at least this many USD (~$300/month)
+zscore = 3.5           # STL residual robust z-score baseline
+match_window = 7       # a detection within this many days of an injected start counts
+
+[estimate]
+features = ["sensors", "users", "data_gb"]
+level = 80
+
+[alerts]
+slack_webhook_env = "SLACK_WEBHOOK_URL"

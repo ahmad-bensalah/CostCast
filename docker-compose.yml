@@ -1,0 +1,71 @@
+# Host ports are bound to 127.0.0.1 and can be changed with COSTCAST_*_PORT.
+# `make up` starts this stack under the project name "costcast"; `make down` removes it and its volumes.
+name: costcast
+
+x-app: &app
+  build: .
+  image: costcast:local
+  environment:
+    COSTCAST_PG_DSN: postgresql://costcast:costcast@postgres:5432/costcast
+    SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+  # ./data and ./reports are shared with the host: after `make run`, the stack serves those results
+  volumes:
+    - ./data:/app/data
+    - ./reports:/app/reports
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: costcast
+      POSTGRES_PASSWORD: costcast
+      POSTGRES_DB: costcast
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U costcast"]
+      interval: 3s
+      retries: 20
+
+  # one-shot: reuse the host's warehouse if `make run` built it, else build it without the backtest;
+  # then copy the tables Grafana reads to Postgres
+  pipeline:
+    <<: *app
+    command: ["sh", "-c", "[ -f data/warehouse.duckdb ] || costcast run --skip-backtest; costcast load-pg"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    <<: *app
+    command: ["costcast", "serve"]
+    ports: ["127.0.0.1:${COSTCAST_API_PORT:-8010}:8000"]
+    depends_on:
+      pipeline: {condition: service_completed_successfully}
+
+  grafana:
+    image: grafana/grafana:13.4.0-distroless
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-costcast}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/costcast.json
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:${COSTCAST_GRAFANA_PORT:-3010}:3000"]
+    depends_on:
+      pipeline: {condition: service_completed_successfully}
+
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.16.0-distroless
+    volumes: ["./deploy/prometheus:/etc/prometheus:ro"]
+    ports: ["127.0.0.1:${COSTCAST_PROMETHEUS_PORT:-9095}:9090"]
+    depends_on: [api]
+
+  alertmanager:
+    image: quay.io/prometheus/alertmanager:v0.29.0
+    volumes: ["./deploy/prometheus/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:${COSTCAST_ALERTMANAGER_PORT:-9096}:9093"]
+
+volumes:
+  pg:

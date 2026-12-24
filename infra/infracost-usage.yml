@@ -1,0 +1,7 @@
+# Usage assumptions for Infracost (it cannot price usage-based resources without them).
+version: 0.1
+resource_usage:
+  module.site.azurerm_storage_account.data:
+    storage_gb: 100           # hot data, matches a small site in the synthetic data
+    monthly_write_operations: 100000
+    monthly_read_operations: 1000000

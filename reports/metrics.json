@@ -1,0 +1,468 @@
+{
+  "data": {
+    "source": "synthetic, calibrated on Azure FOCUS 1.0 example export",
+    "rows": {
+      "focus_costs": 179062,
+      "resources": 448,
+      "utilisation": 34419,
+      "site_features": 132,
+      "anomalies_truth": 12
+    },
+    "seconds": 1.1
+  },
+  "run": {
+    "config": "config.toml",
+    "seed": 42,
+    "updated": "2026-12-24T16:40:22Z",
+    "python": "3.12.3",
+    "cpus": 16
+  },
+  "warehouse": {
+    "silver": {
+      "n_rows": 178412,
+      "n_days": 548,
+      "total_cost": 518704.19,
+      "first_day": "2025-06-01 00:00:00",
+      "last_day": "2026-11-30 00:00:00"
+    },
+    "series": 90,
+    "tag_coverage": {
+      "overall": 0.9929524891664276,
+      "min_month": "2026-06",
+      "min": 0.9378928674590057
+    },
+    "top_untagged": [
+      {
+        "resource_name": "egress-site-03-prod-app-10",
+        "untagged_cost": 1398.52
+      },
+      {
+        "resource_name": "egress-site-10-prod-app-10",
+        "untagged_cost": 757.99
+      },
+      {
+        "resource_name": "sqldb-site-03-prod-app-11",
+        "untagged_cost": 496.13
+      },
+      {
+        "resource_name": "egress-site-04-prod-app-04",
+        "untagged_cost": 493.03
+      },
+      {
+        "resource_name": "sqldb-site-04-prod-app-05",
+        "untagged_cost": 415.87
+      }
+    ],
+    "seconds": 22.4
+  },
+  "backtest": {
+    "origins": [
+      "2026-06-15",
+      "2026-07-13",
+      "2026-08-10",
+      "2026-09-07",
+      "2026-10-05",
+      "2026-11-02"
+    ],
+    "horizon_days": 28,
+    "series": 90,
+    "history_days": 548,
+    "overall": {
+      "autoarima": {
+        "mae": 1.2526548111916105,
+        "mape": 5.41389857496095,
+        "smape": 6.693635853252143,
+        "wape": 8.30075476327652,
+        "n": 11340,
+        "coverage_80": 93.9241622574956,
+        "coverage_95": 97.86596119929453,
+        "seconds": 94.9
+      },
+      "ets": {
+        "mae": 1.021745820410479,
+        "mape": 4.295681134620663,
+        "smape": 5.792600922390058,
+        "wape": 6.77062939435183,
+        "n": 11340,
+        "coverage_80": 94.1005291005291,
+        "coverage_95": 98.09523809523809,
+        "seconds": 11.9
+      },
+      "lightgbm": {
+        "mae": 1.4314423646787966,
+        "mape": 5.725036393205178,
+        "smape": 6.787832361700316,
+        "wape": 9.485495861114613,
+        "n": 11340,
+        "coverage_80": 79.45326278659613,
+        "coverage_95": 92.3721340388007,
+        "seconds": 25.1
+      },
+      "sarimax": {
+        "mae": 0.9486538258288715,
+        "mape": 4.201572718942235,
+        "smape": 5.695772768392484,
+        "wape": 6.286283094988234,
+        "n": 11340,
+        "coverage_80": 88.06878306878308,
+        "coverage_95": 95.52028218694886,
+        "seconds": 20.8
+      },
+      "seasonal_naive": {
+        "mae": 1.1468389497339944,
+        "mape": 4.641012248491407,
+        "smape": 5.379472847563293,
+        "wape": 7.599562776324451,
+        "n": 11340,
+        "coverage_80": 95.35273368606701,
+        "coverage_95": 98.47442680776014,
+        "seconds": 2.0
+      }
+    },
+    "last_fold": {
+      "autoarima": {
+        "mae": 1.377318414656281,
+        "mape": 4.264818753092061,
+        "smape": 5.9187900675536715,
+        "wape": 9.247242370494272,
+        "n": 2016,
+        "coverage_80": 93.65079365079364,
+        "coverage_95": 97.81746031746032
+      },
+      "ets": {
+        "mae": 1.262339812970126,
+        "mape": 3.5100111950922654,
+        "smape": 5.186571262298742,
+        "wape": 8.475282171677259,
+        "n": 2016,
+        "coverage_80": 94.19642857142857,
+        "coverage_95": 97.8670634920635
+      },
+      "lightgbm": {
+        "mae": 1.3563594884275236,
+        "mape": 3.957138931469611,
+        "smape": 5.616416779318096,
+        "wape": 9.106525257733534,
+        "n": 2016,
+        "coverage_80": 80.60515873015873,
+        "coverage_95": 93.70039682539682
+      },
+      "sarimax": {
+        "mae": 1.279806045710129,
+        "mape": 3.7743746881481472,
+        "smape": 5.439132985732779,
+        "wape": 8.592549526653107,
+        "n": 2016,
+        "coverage_80": 87.94642857142857,
+        "coverage_95": 94.69246031746032
+      },
+      "seasonal_naive": {
+        "mae": 1.4251512008536114,
+        "mape": 4.039005530915849,
+        "smape": 5.779926991151768,
+        "wape": 9.568389145645124,
+        "n": 2016,
+        "coverage_80": 95.43650793650794,
+        "coverage_95": 98.11507936507937
+      },
+      "best_per_series": {
+        "mae": 1.2629830021825468,
+        "mape": 3.338311843307868,
+        "smape": 5.012329235950454,
+        "wape": 8.479600509742044,
+        "n": 2016,
+        "coverage_80": 90.22817460317461,
+        "coverage_95": 96.13095238095238
+      }
+    },
+    "selected_models": {
+      "sarimax": 26,
+      "autoarima": 21,
+      "ets": 13,
+      "seasonal_naive": 6,
+      "lightgbm": 6
+    },
+    "seconds": 154.9
+  },
+  "forecast": {
+    "horizon_days": 90,
+    "series": 90,
+    "models": {
+      "ets": 31,
+      "sarimax": 26,
+      "autoarima": 21,
+      "seasonal_naive": 6,
+      "lightgbm": 6
+    },
+    "next_30d_total": 41281.33805367212,
+    "seconds": 9.2
+  },
+  "anomalies": {
+    "detectors": {
+      "forecast_interval": {
+        "alerts": 9,
+        "precision": 0.5555555555555556,
+        "recall": 0.5555555555555556,
+        "injected": 9,
+        "detected": 5,
+        "mean_delay_days": 0.0,
+        "per_kind": {
+          "forgotten_gpu": {
+            "injected": 3,
+            "detected": 3,
+            "mean_delay_days": 0.0
+          },
+          "nat_spike": {
+            "injected": 3,
+            "detected": 2,
+            "mean_delay_days": 0.0
+          },
+          "blob_growth": {
+            "injected": 3,
+            "detected": 0,
+            "mean_delay_days": null
+          }
+        }
+      },
+      "forecast_interval_28d": {
+        "alerts": 9,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "injected": 9,
+        "detected": 6,
+        "mean_delay_days": 2.5,
+        "per_kind": {
+          "forgotten_gpu": {
+            "injected": 3,
+            "detected": 3,
+            "mean_delay_days": 0.0
+          },
+          "nat_spike": {
+            "injected": 3,
+            "detected": 2,
+            "mean_delay_days": 0.0
+          },
+          "blob_growth": {
+            "injected": 3,
+            "detected": 1,
+            "mean_delay_days": 15.0
+          }
+        }
+      },
+      "stl_zscore": {
+        "alerts": 48,
+        "precision": 0.0625,
+        "recall": 0.3333333333333333,
+        "injected": 9,
+        "detected": 3,
+        "mean_delay_days": 0.0,
+        "per_kind": {
+          "forgotten_gpu": {
+            "injected": 3,
+            "detected": 0,
+            "mean_delay_days": null
+          },
+          "nat_spike": {
+            "injected": 3,
+            "detected": 3,
+            "mean_delay_days": 0.0
+          },
+          "blob_growth": {
+            "injected": 3,
+            "detected": 0,
+            "mean_delay_days": null
+          }
+        }
+      },
+      "untagged_cost": {
+        "alerts": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "injected": 3,
+        "detected": 3,
+        "mean_delay_days": 0.0,
+        "per_kind": {
+          "untagged": {
+            "injected": 3,
+            "detected": 3,
+            "mean_delay_days": 0.0
+          }
+        }
+      }
+    },
+    "settings": {
+      "level": 95,
+      "min_excess": 10.0,
+      "zscore": 3.5,
+      "match_window": 7
+    },
+    "examples": [
+      {
+        "alert_id": "FOR-008",
+        "series": "site-10/prod/app",
+        "start": "2026-11-21",
+        "end": "2026-11-23",
+        "delta_per_day": 39.24,
+        "text": "site-10/prod/app spent $67.95/day from 2026-11-21 to 2026-11-23, $39.24/day above the previous 28 days. 54% of the increase is Bandwidth (Standard Data Transfer Out), mostly from egress-10 (+$21.24/day)."
+      },
+      {
+        "alert_id": "FOR-004",
+        "series": "site-03/prod/app",
+        "start": "2026-07-05",
+        "end": "2026-07-06",
+        "delta_per_day": 68.58,
+        "text": "site-03/prod/app spent $68.58/day from 2026-07-05 to 2026-07-06, $68.58/day above the previous 28 days. 59% of the increase is Bandwidth (Standard Data Transfer Out), mostly from egress-10 (+$40.21/day)."
+      },
+      {
+        "alert_id": "FOR-009",
+        "series": "site-10/prod/platform",
+        "start": "2026-10-02",
+        "end": "2026-10-03",
+        "delta_per_day": 42.55,
+        "text": "site-10/prod/platform spent $62.16/day from 2026-10-02 to 2026-10-03, $42.55/day above the previous 28 days. 98% of the increase is NAT Gateway (Standard Data Processed), mostly from natgw-data-03 (+$41.85/day)."
+      },
+      {
+        "alert_id": "FOR-007",
+        "series": "site-04/prod/platform",
+        "start": "2026-05-16",
+        "end": "2026-05-18",
+        "delta_per_day": 23.0,
+        "text": "site-04/prod/platform spent $40.54/day from 2026-05-16 to 2026-05-18, $23.00/day above the previous 28 days. 100% of the increase is NAT Gateway (Standard Data Processed), mostly from natgw-data-03 (+$23.54/day)."
+      },
+      {
+        "alert_id": "FOR-005",
+        "series": "site-04/dev/data",
+        "start": "2026-05-07",
+        "end": "2026-05-11",
+        "delta_per_day": 12.11,
+        "text": "site-04/dev/data spent $16.63/day from 2026-05-07 to 2026-05-11, $12.11/day above the previous 28 days. 100% of the increase is Virtual Machines (NC4as T4 v3), mostly from vm-gpu-03 (+$12.62/day)."
+      }
+    ],
+    "seconds": 194.9
+  },
+  "estimate": {
+    "sites": 10,
+    "site_months": 122,
+    "features": [
+      "sensors",
+      "users",
+      "data_gb"
+    ],
+    "mae": 204.05592893523269,
+    "mape": 5.70685727544998,
+    "wape": 5.121953439939001,
+    "coverage_80": 81.14754098360656,
+    "wape_per_site": {
+      "site-01": 3.8,
+      "site-02": 3.4,
+      "site-03": 5.6,
+      "site-04": 10.9,
+      "site-05": 4.2,
+      "site-06": 2.0,
+      "site-07": 5.1,
+      "site-08": 5.3,
+      "site-09": 1.6,
+      "site-10": 5.4
+    },
+    "example": {
+      "input": {
+        "sensors": 5000,
+        "users": 200,
+        "data_gb": 900
+      },
+      "output": {
+        "monthly_cost": 2795.47,
+        "low": 2592.28,
+        "high": 2980.81,
+        "level": 80,
+        "currency": "USD"
+      }
+    },
+    "seconds": 0.5
+  },
+  "savings": {
+    "findings": 80,
+    "monthly_saving": 1768.31,
+    "by_rule": {
+      "idle_vm": {
+        "findings": 1,
+        "monthly_saving": 49.06
+      },
+      "no_lifecycle_rule": {
+        "findings": 11,
+        "monthly_saving": 149.86
+      },
+      "no_reservation": {
+        "findings": 24,
+        "monthly_saving": 465.84000000000003
+      },
+      "old_snapshot": {
+        "findings": 26,
+        "monthly_saving": 541.21
+      },
+      "oversized_vm": {
+        "findings": 5,
+        "monthly_saving": 329.38
+      },
+      "unattached_disk": {
+        "findings": 13,
+        "monthly_saving": 232.96000000000004
+      }
+    },
+    "reservations": {
+      "prod_vm_hours_30d": 35400.0,
+      "reserved_share": 0.2033898305084746
+    },
+    "seconds": 0.2
+  },
+  "demo": {
+    "injected": {
+      "series": "site-01/dev/data",
+      "days": 3,
+      "rows": 1342,
+      "gpu_cost_per_day": 12.62
+    },
+    "alerts": [
+      {
+        "unique_id": "site-01/dev/data",
+        "start": "2026-12-01",
+        "end": "2026-12-03",
+        "excess": "37.690327716681274",
+        "days": "3",
+        "alert_id": "LIVE-001"
+      }
+    ]
+  },
+  "azure_adapter": {
+    "subscription_offer": "Azure for Students",
+    "query": "ActualCost, daily, grouped by ServiceName and the site tag",
+    "window_days": 30,
+    "from": "2026-11-24",
+    "to": "2026-12-24",
+    "rows": 0,
+    "status": "API call succeeded (read-only); the subscription had no billed usage in the window"
+  },
+  "k8s_allocation": {
+    "window": "3h",
+    "rows": 7,
+    "hours": 0.42,
+    "total_cost": 0.0652,
+    "by_team": {
+      "app": 0.0225,
+      "data": 0.0251,
+      "platform": 0.0031,
+      "system": 0.0145
+    },
+    "cpu_efficiency": 0.0042,
+    "monthly_run_rate": 112.54,
+    "prices": {
+      "CPU": 0.031247,
+      "RAM": 0.004188,
+      "GPU": 0.526,
+      "storage": 0.000192,
+      "internetNetworkEgress": 0.087,
+      "node_hourly": 0.096
+    },
+    "seconds": 0.1
+  }
+}

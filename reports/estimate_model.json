@@ -1,0 +1,17 @@
+{
+  "features": [
+    "sensors",
+    "users",
+    "data_gb"
+  ],
+  "coef": {
+    "sensors": 0.0735772546136388,
+    "users": 4.536662861830764,
+    "data_gb": 0.3007358445814987
+  },
+  "intercept": 1249.5895809446583,
+  "ratio_lo": 0.9273149059875061,
+  "ratio_hi": 1.0663011132401925,
+  "level": 80,
+  "trained_on_sites": 10
+}

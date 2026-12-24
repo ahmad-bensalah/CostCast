@@ -1,0 +1,44 @@
+name: infracost
+
+# Posts the monthly cost of the infra/ change as a pull request comment.
+# Needs the INFRACOST_API_KEY repository secret (free key from infracost.io).
+on:
+  pull_request:
+    paths: ["infra/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  infracost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+    steps:
+      - name: skip when the key is not set
+        id: gate
+        run: if [ -z "$INFRACOST_API_KEY" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: infracost/actions/setup@v3
+        if: steps.gate.outputs.run == 'true'
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+      - name: baseline cost
+        if: steps.gate.outputs.run == 'true'
+        run: infracost breakdown --path=infra --usage-file=infra/infracost-usage.yml --format=json --out-file=/tmp/base.json
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - name: cost difference
+        if: steps.gate.outputs.run == 'true'
+        run: infracost diff --path=infra --usage-file=infra/infracost-usage.yml --compare-to=/tmp/base.json --format=json --out-file=/tmp/diff.json
+      - name: comment
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          infracost comment github --path=/tmp/diff.json --repo=$GITHUB_REPOSITORY \
+            --github-token=${{ github.token }} --pull-request=${{ github.event.pull_request.number }} --behavior=update

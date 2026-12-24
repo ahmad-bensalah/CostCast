@@ -1,0 +1,9 @@
+groups:
+  - name: costcast
+    rules:
+      - alert: CloudSpendAnomaly
+        expr: costcast_anomaly_excess_usd > 0
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.series }} is ${{ $value | printf \"%.2f\" }} above its forecast upper bound"

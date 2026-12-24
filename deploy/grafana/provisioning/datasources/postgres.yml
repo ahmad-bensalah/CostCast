@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: CostCast
+    uid: costcast-pg
+    type: grafana-postgresql-datasource
+    url: postgres:5432
+    user: costcast
+    secureJsonData: {password: costcast}
+    jsonData: {database: costcast, sslmode: disable, postgresVersion: 1600}
+    isDefault: true

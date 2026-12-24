@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_focus_costs
+    description: Deduplicated FOCUS rows with normalised tags.
+    columns:
+      - name: day
+        tests: [not_null]
+      - name: currency
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["USD"]
+      - name: charge_category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Usage", "Credit", "Adjustment", "Purchase", "Tax"]
+      - name: tag_env
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["prod", "staging", "dev"]
+  - name: fct_series_daily
+    columns:
+      - name: series_id
+        tests: [not_null]
+      - name: cost
+        tests: [not_null]
+  - name: fct_site_month
+    columns:
+      - name: site
+        tests: [not_null]
+  - name: rpt_tag_coverage
+    columns:
+      - name: coverage
+        tests: [not_null]

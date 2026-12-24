@@ -1,0 +1,150 @@
+{
+  "currency": "USD",
+  "export": {
+    "url": "https://media.githubusercontent.com/media/microsoft/finops-toolkit/dev/src/open-data/dataset-examples/EA-Cost-FOCUS_1.0.csv",
+    "licence": "MIT, Copyright (c) Microsoft Corporation"
+  },
+  "retail_api": "https://prices.azure.com/api/retail/prices",
+  "prices": {
+    "aks_sla_hour": {
+      "price": 0.1,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Azure Kubernetes Service / Standard Uptime SLA",
+      "rows": 228
+    },
+    "bandwidth_out_gb": {
+      "price": 0.087,
+      "unit": "GB",
+      "source": "focus-export",
+      "meter": "Bandwidth / Standard Data Transfer Out",
+      "rows": 3010
+    },
+    "blob_cool_lrs_gb": {
+      "price": 0.0152,
+      "unit": "1 GB/Month",
+      "source": "retail-api",
+      "meter": "General Block Blob v2 / Cool LRS Data Stored",
+      "region": "eastus"
+    },
+    "blob_hot_lrs_gb": {
+      "price": 0.0191,
+      "unit": "GB/Month",
+      "source": "focus-export",
+      "meter": "Storage / Hot LRS Data Stored",
+      "rows": 1180
+    },
+    "blob_hot_lrs_gb_retail": {
+      "price": 0.0208,
+      "unit": "1 GB/Month",
+      "source": "retail-api",
+      "meter": "General Block Blob v2 / Hot LRS Data Stored",
+      "region": "eastus"
+    },
+    "disk_p10": {
+      "price": 17.92,
+      "unit": "Units/Month",
+      "source": "focus-export",
+      "meter": "Storage / P10 LRS Disk",
+      "rows": 2880
+    },
+    "lb_rules_hour": {
+      "price": 0.025,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Load Balancer / Standard Included LB Rules and Outbound Rules",
+      "rows": 4603
+    },
+    "log_ingest_gb": {
+      "price": 2.3,
+      "unit": "GB",
+      "source": "focus-export",
+      "meter": "Log Analytics / Pay-as-you-go Data Ingestion",
+      "rows": 77
+    },
+    "nat_data_gb": {
+      "price": 0.045,
+      "unit": "1 GB",
+      "source": "retail-api",
+      "meter": "NAT Gateway / Standard Data Processed",
+      "region": "Global"
+    },
+    "nat_gateway_hour": {
+      "price": 0.045,
+      "unit": "1 Hour",
+      "source": "retail-api",
+      "meter": "NAT Gateway / Standard Gateway",
+      "region": "Global"
+    },
+    "public_ip_hour": {
+      "price": 0.005,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Virtual Network / Standard IPv4 Static Public IP",
+      "rows": 6196
+    },
+    "snapshot_gb": {
+      "price": 0.05,
+      "unit": "1 GB/Month",
+      "source": "retail-api",
+      "meter": "Standard HDD Managed Disks / LRS Snapshots",
+      "region": "eastus"
+    },
+    "sql_gp_vcore_hour": {
+      "price": 0.152,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "SQL Database / vCore",
+      "rows": 519
+    },
+    "vm_b2s": {
+      "price": 0.0416,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Virtual Machines / B2s",
+      "rows": 210
+    },
+    "vm_b2s_reserved": {
+      "price": 0.018832,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Virtual Machines / B2s",
+      "rows": 20
+    },
+    "vm_d2s_v3": {
+      "price": 0.096,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Virtual Machines / D2 v3/D2s v3",
+      "rows": 84
+    },
+    "vm_d2s_v3_reserved": {
+      "price": 0.069406,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Virtual Machines / D2 v3/D2s v3",
+      "rows": 232
+    },
+    "vm_d4s_v3": {
+      "price": 0.192,
+      "unit": "1 Hour",
+      "source": "retail-api",
+      "meter": "Virtual Machines DSv3 Series / D4s v3",
+      "region": "eastus"
+    },
+    "vm_d4s_v3_reserved": {
+      "price": 0.183334,
+      "unit": "Hours",
+      "source": "focus-export",
+      "meter": "Virtual Machines / D4 v3/D4s v3",
+      "rows": 20
+    },
+    "vm_nc4as_t4_v3": {
+      "price": 0.526,
+      "unit": "1 Hour",
+      "source": "retail-api",
+      "meter": "Virtual Machines NCasT4 v3 Series / NC4as T4 v3",
+      "region": "eastus"
+    }
+  }
+}

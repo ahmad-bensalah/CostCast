@@ -1,0 +1,19 @@
+# Small Prometheus for OpenCost: no Alertmanager, no Pushgateway, no node-exporter, 1 day of data.
+alertmanager: {enabled: false}
+prometheus-pushgateway: {enabled: false}
+prometheus-node-exporter: {enabled: false}
+server:
+  retention: 1d
+  persistentVolume: {enabled: false}
+  global: {scrape_interval: 30s}
+extraScrapeConfigs: |
+  - job_name: opencost
+    honor_labels: true
+    scrape_interval: 1m
+    scrape_timeout: 10s
+    metrics_path: /metrics
+    scheme: http
+    dns_sd_configs:
+      - names: [opencost.opencost]
+        type: A
+        port: 9003

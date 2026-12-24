@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: lint, tests, dbt build, backtest smoke run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.18"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: ruff
+        run: uv run ruff check src tests scripts && uv run ruff format --check src tests scripts
+      - name: pytest (builds its own small warehouse with dbt)
+        run: uv run pytest -q
+      - name: pipeline on the CI config (generate, dbt build + tests, backtest, forecast, detect, estimate, savings)
+        run: uv run costcast --config config.ci.toml run
+      - name: metrics
+        run: cat reports-ci/metrics.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-ci
+          path: reports-ci/
+
+  tofu:
+    name: tofu fmt, validate, test (mock provider)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.13.13
+      - run: tofu fmt -check -recursive
+      - run: tofu init -backend=false -input=false
+      - run: tofu validate
+      - run: tofu test
+      - name: module tests
+        working-directory: infra/modules/site
+        run: tofu init -backend=false -input=false && tofu test
+
+  tofu-plan:
+    name: tofu plan on Azure (OIDC, read-only) + required-tag check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: tofu
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - name: skip when the Azure secrets are not set
+        id: gate
+        run: |
+          if [ -z "$ARM_CLIENT_ID" ]; then echo "no Azure credentials: plan skipped"; echo "run=false" >> "$GITHUB_OUTPUT";
+          else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: opentofu/setup-opentofu@v1
+        if: steps.gate.outputs.run == 'true'
+        with:
+          tofu_version: 1.13.13
+          tofu_wrapper: false
+      - if: steps.gate.outputs.run == 'true'
+        run: tofu init -input=false   # local state on the runner, thrown away
+      - name: plan (nothing is applied)
+        if: steps.gate.outputs.run == 'true'
+        run: tofu plan -input=false -lock=false -out=plan.out
+      - name: fail on missing owner tags
+        if: steps.gate.outputs.run == 'true'
+        run: tofu show -json plan.out | python3 ../scripts/check_tags.py
